@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Bill{% endblock %}
+
+{% block content %}
+<h1>Create New Bill</h1>
+<form method="post">
+    {% csrf_token %}
+<table class="table">
+        {{ form.management_form }}
+        {% if form.non_field_errors %}
+            <tr><td colspan="4" class="text-danger">{{ form.non_field_errors }}</td></tr>
+        {% endif %}
+        {% for form in form %}
+            <tr>
+                {{ form.id }}
+                <td>{{ form.instance.name }}</td>
+                <td>${{ form.instance.price }}</td>
+                <td>{{ form.quantity }}</td>
+                <td>{{ form.errors }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+    <button type="submit" class="btn btn-success">Generate Bill</button>
+</form>
+<a href="{% url 'product_list' %}" class="btn btn-secondary">Cancel</a>
+{% endblock %}
+

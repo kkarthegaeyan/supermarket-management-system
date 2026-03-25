@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Bill Generated{% endblock %}
+
+{% block content %}
+<h1>Bill Generated Successfully!</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in bill_items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>${{ item.price }}</td>
+            <td>${{ item.subtotal }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<h3>Total: ${{ total }}</h3>
+<a href="{% url 'product_list' %}" class="btn btn-primary">New Bill</a>
+{% endblock %}
+
