@@ -3,26 +3,57 @@
 {% block title %}Create Bill{% endblock %}
 
 {% block content %}
-<h1>Create New Bill</h1>
-<form method="post">
-    {% csrf_token %}
-<table class="table">
-        {{ form.management_form }}
-        {% if form.non_field_errors %}
-            <tr><td colspan="4" class="text-danger">{{ form.non_field_errors }}</td></tr>
-        {% endif %}
-        {% for form in form %}
-            <tr>
-                {{ form.id }}
-                <td>{{ form.instance.name }}</td>
-                <td>${{ form.instance.price }}</td>
-                <td>{{ form.quantity }}</td>
-                <td>{{ form.errors }}</td>
-            </tr>
-        {% endfor %}
-    </table>
-    <button type="submit" class="btn btn-success">Generate Bill</button>
-</form>
-<a href="{% url 'product_list' %}" class="btn btn-secondary">Cancel</a>
+<div class="fade-in">
+    <h1 class="mb-4"><i class="fas fa-receipt me-2"></i>Create New Bill</h1>
+    <div class="card shadow-lg">
+        <div class="card-header bg-transparent border-0">
+            <h4>Select products and quantities</h4>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.management_form }}
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                {% endif %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for form in form %}
+                            <tr class="fade-in">
+                                {{ form.id }}
+                                <td><strong>{{ form.instance.name }}</strong></td>
+                                <td><strong class="text-success">${{ form.instance.price }}</strong></td>
+                                <td>
+                                    <div class="input-group input-group-sm">
+                                        {{ form.quantity }}
+                                    </div>
+                                </td>
+                                <td>
+                                    {% if form.errors %}
+                                        <span class="text-danger">{{ form.errors }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+                    <button type="submit" class="btn btn-custom btn-lg"><i class="fas fa-file-invoice-dollar me-2"></i>Generate Bill</button>
+                    <a href="{% url 'product_list' %}" class="btn btn-outline-secondary btn-lg"><i class="fas fa-arrow-left me-2"></i>Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 {% endblock %}
 

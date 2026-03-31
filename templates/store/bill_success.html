@@ -3,28 +3,47 @@
 {% block title %}Bill Generated{% endblock %}
 
 {% block content %}
-<h1>Bill Generated Successfully!</h1>
-<table class="table">
-    <thead>
-        <tr>
-            <th>Product</th>
-            <th>Qty</th>
-            <th>Price</th>
-            <th>Subtotal</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for item in bill_items %}
-        <tr>
-            <td>{{ item.name }}</td>
-            <td>{{ item.quantity }}</td>
-            <td>${{ item.price }}</td>
-            <td>${{ item.subtotal }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-<h3>Total: ${{ total }}</h3>
-<a href="{% url 'product_list' %}" class="btn btn-primary">New Bill</a>
+<div class="fade-in">
+    <div class="text-center mb-5">
+        <i class="fas fa-check-circle fa-5x text-success mb-3"></i>
+        <h1 class="text-success">Bill Generated Successfully!</h1>
+    </div>
+    <div class="card shadow-lg mx-auto" style="max-width: 600px;">
+        <div class="card-header bg-success text-white text-center">
+            <h4><i class="fas fa-receipt me-2"></i>Receipt</h4>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-borderless">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th class="text-end">Qty</th>
+                            <th class="text-end">Price</th>
+                            <th class="text-end">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in bill_items %}
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            <td class="text-end">{{ item.quantity }}</td>
+                            <td class="text-end">${{ item.price }}</td>
+                            <td class="text-end text-success fw-bold">${{ item.subtotal }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="total-highlight text-center mt-3">
+                <h2>Total: <span class="fs-1">${{ total }}</span>
+            </div>
+        </div>
+        <div class="card-footer text-center">
+            <button onclick="window.print()" class="btn btn-outline-success me-2"><i class="fas fa-print me-1"></i>Print</button>
+            <a href="{% url 'bill_create' %}" class="btn btn-custom"><i class="fas fa-plus me-1"></i>New Bill</a>
+        </div>
+    </div>
+</div>
 {% endblock %}
 
